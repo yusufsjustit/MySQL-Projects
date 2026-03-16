@@ -95,6 +95,60 @@ I also created a full retail database plan, including:
 
 ---
 
-## 📸 Screenshots  
-_Add screenshots of your SQL queries and outputs here._
+## 📸 Northwind DB
+- Retrieve Full Customer Data 
+Your manager has asked you to export the full list of all customer details into a report. 
+➡️ Write a SQL query to retrieve all columns from the Customers table. 
+```
+SELECT * 
+FROM Customers; 
+```
+-  International Customers Targeting (USA & UK) 
+The marketing team is preparing campaigns for customers in the USA and UK. 
+➡️ Write a SQL query to retrieve all columns from the Customers table where the Country is either 'USA' or 'UK'. 
+
+```
+SELECT * 
+FROM Customers 
+WHERE Country = ‘USA’ OR Country = 'UK';
+```
+
+-  📘 Complete Order Overview 
+The business team wants to see a detailed order list with customer and employee information. 
+➡️ Write a SQL query to retrieve the Order ID, Order Date, Customer Name, and Employee Name for all orders. 
+```
+SELECT o.orderID, o.orderDate, c.CompanyName AS CustomerName, 
+FROM orders o  
+INNER JOIN Customers c 
+ON o.customerID = c.CustomerID 
+INNER JOIN Employees e 
+ON o.EmployeeID = e.EmployeeID; 
+```
+
+## 📸 World DB
+- Cities with Population Larger than 2,000,000: Scenario: A real estate developer is interested in cities with substantial population sizes for potential investment opportunities. You're tasked with identifying cities from the database with populations exceeding 2 million to focus their research efforts.
+```
+SELECT  Name, Population
+FROM City
+WHERE Population>2000000
+ORDER BY Population DESC;
+```
+
+- Cities in Europe: Scenario: A European cultural exchange program is seeking to connect students with cities across the continent. You're tasked with compiling a list of cities located in Europe from the database to facilitate program planning and student engagement.
+```
+SELECT City.Name, Country.Name
+FROM City
+JOIN Country
+ON City.CountryCode = Country.Code
+WHERE Country.Contitent = 'Europe';
+```
+
+- Display Columns with Limit (Rows 31-40): Scenario: A market research firm requires detailed information on cities beyond the top rankings for a comprehensive analysis. You're tasked with providing data on cities ranked between 31st and 40th by population to ensure a thorough understanding of urban demographics.
+```
+SELECT Name, Population
+FROM City
+ORDER BY Population DESC
+LIMIT 30,10;
+```
+
 

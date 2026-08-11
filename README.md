@@ -79,7 +79,7 @@ Through this SQL project, I developed strong competencies in:
 - Applying SQL to real‑world business scenarios  
 - Understanding how to support business operations through data  
 
-I also created a full retail database plan, including:  
+I also created a full retail database plan, including:
 - Data requirements gathering  
 - Schema design with clear relationships  
 - SQL `CREATE TABLE` and `INSERT` statements  
